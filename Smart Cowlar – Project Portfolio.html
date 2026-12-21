@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Cowlar – Project Portfolio</title>
+<meta name="claude:search" content="Project portfolio for Smart Cowlar, a student-built smart cattle health monitoring collar using an ESP32, temperature and motion sensors. Includes an interactive 3D model of the collar with an exploded view, how it works, hardware, the team and contact links. Dark green and mint design, similar to a Cowlar-style livestock IoT showcase.">
+<style>
+:root{--bg:#F5F1E6;--tx:#12261D;--mu:#4C6258;--card:#FFFFFF;--ln:rgba(15,61,46,.14);--gr:#0F3D2E;--mint:#1F9D68;--mintb:#5BE3A1;--am:#C9871A;--hero:#0F3D2E;--herotx:#F5F1E6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A271D;--tx:#F5F1E6;--mu:#A9BFB3;--card:#0F3D2E;--ln:rgba(91,227,161,.18);--mint:#5BE3A1;--am:#F2B84B;--hero:#08201A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A271D;--tx:#F5F1E6;--mu:#A9BFB3;--card:#0F3D2E;--ln:rgba(91,227,161,.18);--mint:#5BE3A1;--am:#F2B84B;--hero:#08201A;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--ln)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{font-weight:800;text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--mint)}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav li a{text-decoration:none;color:var(--mu);font-size:14px;white-space:nowrap}
+nav li a:hover{color:var(--tx)}
+.hero{background:var(--hero);color:var(--herotx);padding:72px 0 64px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-140px;top:-140px;width:520px;height:520px;border-radius:50%;border:2px solid rgba(91,227,161,.14);box-shadow:0 0 0 70px rgba(91,227,161,.05),0 0 0 140px rgba(91,227,161,.03)}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#5BE3A1;font-weight:700}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.05;margin:12px 0 14px;letter-spacing:-.02em}
+.hero p.lead{max-width:600px;font-size:19px;opacity:.9;margin:0 0 26px}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;margin:0 10px 10px 0;border:2px solid #5BE3A1}
+.btn.p{background:#5BE3A1;color:#0F3D2E}
+.btn.s{color:#F5F1E6}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(91,227,161,.25);border-radius:14px;padding:10px 16px}
+.stat b{display:block;font-size:22px;color:#5BE3A1}
+.stat small{opacity:.8}
+section{padding:64px 0}
+section.alt{background:color-mix(in srgb,var(--card) 55%,var(--bg))}
+h2{font-size:clamp(26px,4vw,36px);margin:6px 0 10px;letter-spacing:-.01em}
+.k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);font-weight:800}
+.sub{color:var(--mu);max-width:680px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--mu);font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--mint);margin-bottom:6px}
+.stage{position:relative;height:min(62vh,460px);min-height:320px;border-radius:20px;background:radial-gradient(circle at 50% 40%,#16543F 0%,#0A271D 75%);border:1px solid var(--ln);overflow:hidden;cursor:grab;touch-action:pan-y}
+.stage.drag{cursor:grabbing}
+.stage canvas{width:100%;height:100%;display:block}
+.hint{position:absolute;left:14px;bottom:10px;color:#A9BFB3;font-size:13px;pointer-events:none}
+.nogl{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;color:#F5F1E6}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ctl button,.chips button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--ln);background:var(--card);color:var(--tx);cursor:pointer}
+.ctl button[aria-pressed="true"],.chips button[aria-pressed="true"]{background:var(--mint);color:#0A271D;border-color:var(--mint)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.pinfo{margin-top:12px;min-height:54px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px;position:relative}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--mint);color:#0A271D;font-weight:800;margin-bottom:10px}
+.step h3{margin:0 0 4px;font-size:17px}.step p{margin:0;color:var(--mu);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.pill{display:inline-block;font-size:12px;font-weight:700;border:1px solid var(--ln);border-radius:999px;padding:3px 10px;margin:4px 6px 0 0;color:var(--mu)}
+.person a.l{display:inline-block;margin:12px 14px 0 0;font-weight:700;color:var(--mint)}
+.av{width:52px;height:52px;border-radius:50%;background:var(--gr);color:#5BE3A1;display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.contact a.row{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--ln);text-decoration:none;font-weight:600}
+.contact a.row span{color:var(--mu);font-weight:500;overflow-wrap:anywhere;text-align:right}
+footer{padding:28px 0 36px;color:var(--mu);font-size:14px;border-top:1px solid var(--ln)}
+.note{font-size:14px;color:var(--mu);margin-top:14px}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="brand" href="#top">Smart<span>Cowlar</span></a>
+<ul><li><a href="#project">Project</a></li><li><a href="#model">3D model</a></li><li><a href="#how">How it works</a></li><li><a href="#specs">Specs</a></li><li><a href="#team">Team</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<header class="hero" id="top"><div class="w">
+<div class="eyebrow">Air University · Mechatronics Engineering · CE-100</div>
+<h1>Smart Cattle<br>Health Monitoring Collar</h1>
+<p class="lead">A low-cost, ESP32-based IoT collar, inspired by Cowlar, that tracks a cow’s neck temperature and activity and warns the farmer when something looks wrong.</p>
+<a class="btn p" href="#model">Explore the 3D model</a><a class="btn s" href="https://smart-cowlar.vercel.app" target="_blank" rel="noopener">Live interactive demo ↗</a>
+<div class="stats">
+<div class="stat"><b>~60 s</b><small>reading interval</small></div>
+<div class="stat"><b>0–100</b><small>activity score</small></div>
+<div class="stat"><b>3 values</b><small>temperature · activity · battery</small></div>
+<div class="stat"><b>Deep sleep</b><small>between readings</small></div>
+</div></div></header>
+
+<section id="project"><div class="w">
+<div class="k">The project</div><h2>Why cattle need a collar</h2>
+<p class="sub">In a large herd, checking every cow by eye each day is not realistic. Illness and heat show up first as small changes in temperature and behaviour, and they are easy to miss.</p>
+<div class="grid">
+<div class="card"><div class="tag">Problem</div><h3>Late detection</h3><p>Fever, lameness and stress start as subtle changes. Treatment starts late and milk output drops.</p></div>
+<div class="card"><div class="tag">Problem</div><h3>Missed heat</h3><p>Restlessness during estrus goes unnoticed, so breeding windows are missed.</p></div>
+<div class="card"><div class="tag">Solution</div><h3>A collar that watches</h3><p>A neck collar measures temperature and movement, sends the data about once a minute and raises an alert when readings leave the normal range.</p></div>
+<div class="card"><div class="tag">Solution</div><h3>Built to be affordable</h3><p>Common hobby parts with open-source libraries, so the full chain from sensor to alert can be built and tested as a student project.</p></div>
+</div></div></section>
+
+<section class="alt" id="model"><div class="w">
+<div class="k">Interactive model</div><h2>The collar in 3D</h2>
+<p class="sub">Drag to rotate. Switch to the open or exploded view to see what is inside the enclosure, then pick a part to read what it does.</p>
+<div class="stage" id="stage"><canvas id="gl" aria-label="3D model of the smart collar"></canvas><div class="hint">Drag to rotate</div>
+<div class="nogl" id="nogl">The 3D model needs WebGL and an internet connection to load the 3D library.</div></div>
+<div class="ctl" role="group" aria-label="View"><button data-v="0" aria-pressed="true">Closed</button><button data-v="1" aria-pressed="false">Open</button><button data-v="2" aria-pressed="false">Exploded</button><button id="spin" aria-pressed="true">Auto-rotate</button></div>
+<div class="chips" id="chips" role="group" aria-label="Parts"></div>
+<div class="card pinfo" id="pinfo"><p>Select a part to see what it does.</p></div>
+</div></section>
+
+<section id="how"><div class="w">
+<div class="k">How it works</div><h2>From sensor to farmer</h2>
+<p class="sub">Each cycle takes a reading, scores it, sends it and goes back to sleep to save battery.</p>
+<div class="steps">
+<div class="step"><h3>Sensors</h3><p>DS18B20 reads neck temperature. MPU6050 senses motion.</p></div>
+<div class="step"><h3>ESP32</h3><p>Wakes, reads, turns motion into an activity score and checks the battery.</p></div>
+<div class="step"><h3>Wi-Fi</h3><p>Sends the reading through the farm router, about once a minute.</p></div>
+<div class="step"><h3>Cloud</h3><p>Stores each record. The prototype uses ThingSpeak.</p></div>
+<div class="step"><h3>Alert</h3><p>An SG90 servo raises a flag on the collar. A Flutter farmer app is planned.</p></div>
+</div>
+<p class="note">Alert rule: temperature at or above 39.5 °C or at or below 37.0 °C, or an activity score of 70 or more. These are starting values that need calibration on real animals.</p>
+</div></section>
+
+<section class="alt" id="specs"><div class="w">
+<div class="k">Technical details</div><h2>Hardware and design</h2>
+<div class="two">
+<div class="card scroll"><table><thead><tr><th>Part</th><th>Role</th></tr></thead><tbody>
+<tr><td>ESP32 DevKit V1</td><td>Controller, Wi-Fi, deep sleep</td></tr>
+<tr><td>MPU6050</td><td>Accelerometer, I2C (GPIO21, GPIO22)</td></tr>
+<tr><td>DS18B20</td><td>Neck temperature, 1-Wire (GPIO4)</td></tr>
+<tr><td>SG90 servo</td><td>Alert flag (GPIO18)</td></tr>
+<tr><td>18650 Li-ion cell</td><td>Power, 2000 mAh or more</td></tr>
+<tr><td>TP4056 module</td><td>Charging and protection</td></tr>
+<tr><td>100 kΩ × 2</td><td>Battery divider (GPIO34)</td></tr>
+<tr><td>IP65 box and nylon strap</td><td>Waterproof mounting</td></tr></tbody></table></div>
+<div class="card"><h3>Design notes</h3>
+<p><b>Activity score:</b> 50 samples, 20 ms apart, from how far the acceleration magnitude strays from 1 g, capped at 100.</p><br>
+<p><b>Battery level:</b> a 1:2 divider brings 4.2 V into the ADC range, mapped from 3.3 V (empty) to 4.2 V (full).</p><br>
+<p><b>Power:</b> a 5 V boost for the servo and a 3.3 V regulator for the ESP32 are added in the real build.</p><br>
+<p><b>Status:</b> working prototype design with a simulation. Battery life and thresholds still need real measurements.</p></div>
+</div></div></section>
+
+<section id="team"><div class="w">
+<div class="k">The team</div><h2>Built by two mechatronics students</h2>
+<div class="two">
+<div class="card person"><div class="av">MH</div><h3>Muhammad Hassan</h3><p>Web and Flutter developer from Faisalabad who also works with ESP32 and IoT. Brings the web, app and design side of the project.</p>
+<span class="pill">Flutter</span><span class="pill">WordPress</span><span class="pill">MERN</span><span class="pill">Logo design</span><br>
+<a class="l" href="https://hsn-portfolio-livid.vercel.app/" target="_blank" rel="noopener">Portfolio ↗</a><a class="l" href="mailto:m.hassan.mechtro@gmail.com">Email</a></div>
+<div class="card person"><div class="av">WJ</div><h3>Waiza Jabbar</h3><p>Mechatronics engineer who turns real problems into working devices, from first sketch to tested prototype. Leads the hardware and electronics side.</p>
+<span class="pill">Arduino and ESP32</span><span class="pill">Sensors</span><span class="pill">Circuit design</span><span class="pill">C/C++</span><span class="pill">SolidWorks</span><br>
+<a class="l" href="https://waiza-portfolio.vercel.app/" target="_blank" rel="noopener">Portfolio ↗</a><a class="l" href="mailto:waiza.mechtro@gmail.com">Email</a></div>
+</div></div></section>
+
+<section class="alt" id="contact"><div class="w contact">
+<div class="k">Get in touch</div><h2>Let’s talk about the project</h2>
+<p class="sub">Questions, feedback or ideas from people in IoT, embedded systems and agri-tech are very welcome.</p>
+<a class="row" href="mailto:smartcowlar@gmail.com">Email<span>smartcowlar@gmail.com</span></a>
+<a class="row" href="https://github.com/smartcowlar" target="_blank" rel="noopener">GitHub<span>github.com/smartcowlar</span></a>
+<a class="row" href="https://www.linkedin.com/in/smart-cowlar-982b01457/" target="_blank" rel="noopener">LinkedIn<span>Smart Cowlar</span></a>
+<a class="row" href="https://smart-cowlar.vercel.app" target="_blank" rel="noopener">Live demo<span>smart-cowlar.vercel.app</span></a>
+</div></section>
+
+<footer><div class="w">Smart Cattle Health Monitoring Collar · Muhammad Hassan and Waiza Jabbar · Mechatronics Engineering, Air University · Inspired by Cowlar Dairy</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var P=[
+["ESP32","The controller. Wakes about once a minute, reads the sensors, scores activity, sends the record over Wi-Fi and goes back to deep sleep."],
+["MPU6050","3-axis accelerometer. Its motion data becomes an activity score for walking, lying and restlessness."],
+["DS18B20","Sealed temperature probe. It sits against the neck side of the strap, because loose in the box it would only read air."],
+["18650 cell","Protected Li-ion cell, 3.7 V nominal and 4.2 V full. It is charged outside the collar."],
+["TP4056","Charger module with protection against over-discharge and short circuits."]];
+var chips=document.getElementById("chips"),pinfo=document.getElementById("pinfo"),cb=[];
+P.forEach(function(p,i){var b=document.createElement("button");b.textContent=p[0];b.setAttribute("aria-pressed","false");
+b.addEventListener("click",function(){sel=sel===i?-1:i;upd()});chips.appendChild(b);cb.push(b)});
+var sel=-1;
+function upd(){cb.forEach(function(b,i){b.setAttribute("aria-pressed",String(i===sel))});
+pinfo.innerHTML=sel<0?"<p>Select a part to see what it does.</p>":"<h3>"+P[sel][0]+"</h3><p>"+P[sel][1]+"</p>";
+if(window.meshes)meshes.forEach(function(m,i){m.material.emissive.setHex(i===sel?0x2a5a3a:0x000000)})}
+var stage=document.getElementById("stage"),canvas=document.getElementById("gl"),nogl=document.getElementById("nogl");
+if(!window.THREE){nogl.style.display="flex";return}
+var R;try{R=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true})}catch(e){nogl.style.display="flex";return}
+R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,100);cam.position.set(0,1.6,9.6);cam.lookAt(0,0,0);
+sc.add(new THREE.AmbientLight(0xffffff,.65));
+var k=new THREE.DirectionalLight(0xffffff,.9);k.position.set(4,6,5);sc.add(k);
+var rm=new THREE.DirectionalLight(0x5BE3A1,.5);rm.position.set(-5,2,-4);sc.add(rm);
+var root=new THREE.Group();sc.add(root);root.rotation.set(.32,-.7,0);
+function mat(c,o){o=o||{};return new THREE.MeshStandardMaterial({color:c,roughness:o.r==null?.6:o.r,metalness:o.m||0,transparent:!!o.t,opacity:o.o==null?1:o.o,side:o.s||THREE.FrontSide})}
+function box(w,h,d,m){return new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m)}
+root.add(new THREE.Mesh(new THREE.CylinderGeometry(2.05,2.05,.55,72,1,true),mat(0x1d2a24,{r:.85,s:THREE.DoubleSide})));
+var inn=new THREE.Mesh(new THREE.CylinderGeometry(1.98,1.98,.5,72,1,true),mat(0x2b3a32,{r:.9,s:THREE.BackSide}));root.add(inn);
+[.275,-.275].forEach(function(y){var e=new THREE.Mesh(new THREE.TorusGeometry(2.05,.035,8,72),mat(0x2F6B4F,{r:.5}));e.rotation.x=Math.PI/2;e.position.y=y;root.add(e)});
+var bk=box(.55,.5,.14,mat(0xbfc5c9,{m:.8,r:.3}));bk.position.set(0,0,-2.1);root.add(bk);
+var enc=new THREE.Group();enc.position.set(0,0,2.45);root.add(enc);
+var shell=box(1.7,.95,.75,mat(0xE8EEE9,{r:.45,t:true,o:1}));enc.add(shell);
+var lid=box(1.76,1.01,.08,mat(0x2F6B4F,{r:.5}));lid.position.z=.41;enc.add(lid);
+var led=new THREE.Mesh(new THREE.SphereGeometry(.06,16,16),new THREE.MeshBasicMaterial({color:0xE3A72F}));led.position.set(.62,.3,.46);enc.add(led);
+var items=[],meshes=[];window.meshes=meshes;
+function part(m,b,o){m.position.set(b[0],b[1],b[2]);enc.add(m);items.push({m:m,b:b,o:o});meshes.push(m)}
+var esp=box(.95,.06,.5,mat(0x2E8B57,{r:.5}));
+var mpu=box(.3,.05,.38,mat(0x2F6FD6,{r:.5}));
+var cell=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,1.2,24),mat(0xD9822B,{r:.4,m:.2}));cell.rotation.z=Math.PI/2;
+var tp=box(.5,.06,.28,mat(0xC0392B,{r:.5}));
+part(esp,[-.3,.12,.12],[-.9,.55,.9]);part(mpu,[.55,.12,.12],[.95,.55,.9]);
+var probe=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.5,16),mat(0xC9CED3,{m:.85,r:.25}));probe.rotation.x=Math.PI/2;probe.position.set(-.45,0,1.78);root.add(probe);
+meshes.push(probe);meshes.push(cell);meshes.push(tp);
+/* order must match the chips: ESP32, MPU6050, DS18B20, 18650, TP4056 */
+meshes.length=0;meshes.push(esp,mpu,probe,cell,tp);
+part2(cell,[0,-.22,-.1],[0,-1.05,-.7]);part2(tp,[.45,-.1,0],[1.15,-.95,.2]);
+function part2(m,b,o){m.position.set(b[0],b[1],b[2]);enc.add(m);items.push({m:m,b:b,o:o})}
+var view=0,spin=!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches),ex=0,drag=false,lx=0,ly=0,vy=0;
+var vb=document.querySelectorAll("[data-v]"),sb=document.getElementById("spin");
+vb.forEach(function(b){b.addEventListener("click",function(){view=+b.getAttribute("data-v");vb.forEach(function(x){x.setAttribute("aria-pressed",String(x===b))})})});
+sb.setAttribute("aria-pressed",String(spin));
+sb.addEventListener("click",function(){spin=!spin;sb.setAttribute("aria-pressed",String(spin))});
+stage.addEventListener("pointerdown",function(e){drag=true;lx=e.clientX;ly=e.clientY;stage.classList.add("drag");try{stage.setPointerCapture(e.pointerId)}catch(_){}});
+stage.addEventListener("pointermove",function(e){if(!drag)return;var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;root.rotation.y+=dx*.01;root.rotation.x=Math.max(-.9,Math.min(1.1,root.rotation.x+dy*.008));vy=dx*.01});
+function up(){drag=false;stage.classList.remove("drag")}
+stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
+function size(){var w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<520?12.5:9.6;cam.updateProjectionMatrix()}
+size();window.addEventListener("resize",size);
+function loop(){
+if(!drag){if(spin)root.rotation.y+=.004;else{root.rotation.y+=vy;vy*=.92}}
+var te=view===2?1:0;ex+=(te-ex)*.08;
+lid.visible=view===0;shell.material.opacity+=((view===0?1:.16)-shell.material.opacity)*.12;
+items.forEach(function(it){it.m.position.set(it.b[0]+it.o[0]*ex,it.b[1]+it.o[1]*ex,it.b[2]+it.o[2]*ex)});
+R.render(sc,cam);requestAnimationFrame(loop)}
+loop();
+})();
+</script>
+</body>
+</html>
